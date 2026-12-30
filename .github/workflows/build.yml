@@ -1,0 +1,35 @@
+name: Build plugin
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run meter tests
+        run: |
+          cmake -B build-tests -DSCOPE_TESTS_ONLY=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-tests --parallel
+          ctest --test-dir build-tests --output-on-failure
+
+  windows:
+    runs-on: windows-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: StereoScope-VST3-Windows
+          path: build/StereoScope_artefacts/Release/VST3/
+      - name: Upload standalone app
+        uses: actions/upload-artifact@v4
+        with:
+          name: StereoScope-Standalone-Windows
+          path: build/StereoScope_artefacts/Release/Standalone/
