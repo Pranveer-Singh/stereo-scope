@@ -1,5 +1,7 @@
 # Stereo Scope
 
+[![Build plugin](https://github.com/Pranveer-Singh/stereo-scope/actions/workflows/build.yml/badge.svg)](https://github.com/Pranveer-Singh/stereo-scope/actions/workflows/build.yml)
+
 A metering plugin for Windows (VST3) for mixing and mastering. Put it last on the master track in FL Studio to see how wide your mix is, whether anything is out of phase, and how loud it is by streaming standards. The audio passes through untouched.
 
 It is written in C++ with the JUCE framework.
